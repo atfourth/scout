@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>atfourth - Online Shopping for Fashion, Electronics &amp; More</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background-color: #f1f3f6; color: #212121; }
+
+  /* ---------- Header ---------- */
+  header {
+    background-color: #2874f0; color: white; position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 25px; padding: 10px 40px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .logo { font-size: 28px; font-weight: bold; font-style: italic; white-space: nowrap; }
+  .logo small { display: block; font-size: 11px; font-weight: normal; color: #ffe500; }
+  .search { flex: 1; display: flex; max-width: 560px; }
+  .search input { flex: 1; padding: 11px 14px; border: none; border-radius: 3px 0 0 3px; font-size: 15px; outline: none; }
+  .search button { background-color: white; border: none; padding: 0 18px; border-radius: 0 3px 3px 0; font-size: 17px; cursor: pointer; }
+  .head-btn {
+    background-color: white; color: #2874f0; border: none; padding: 8px 34px;
+    font-size: 16px; font-weight: bold; border-radius: 3px; cursor: pointer; white-space: nowrap;
+  }
+  .head-link { color: white; font-size: 16px; font-weight: bold; cursor: pointer; white-space: nowrap; background: none; border: none; }
+  #userName { font-size: 15px; font-weight: bold; white-space: nowrap; }
+
+  /* ---------- Category strip ---------- */
+  .categories {
+    background-color: white; display: flex; justify-content: center; gap: 55px;
+    padding: 14px 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); flex-wrap: wrap;
+  }
+  .cat { text-align: center; cursor: pointer; font-size: 14px; font-weight: bold; }
+  .cat .icon { font-size: 40px; display: block; margin-bottom: 4px; }
+  .cat:hover { color: #2874f0; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    margin: 14px 40px 0 40px; border-radius: 6px; color: white; padding: 34px 45px;
+    background: linear-gradient(90deg, #1a4fa0, #2874f0 55%, #5aa0ff);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner h1 { margin: 0; font-size: 38px; }
+  .banner p { margin: 8px 0 0 0; font-size: 17px; color: #dceaff; }
+  .banner .big { font-size: 95px; }
+
+  /* ---------- Products ---------- */
+  .section { background-color: white; margin: 14px 40px; border-radius: 6px; padding: 18px 22px 26px 22px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .section-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+  .section-head h2 { margin: 0; font-size: 24px; }
+  .section-head span { color: #878787; font-size: 14px; }
+  .products { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 20px; }
+  .card {
+    width: 248px; border: 1px solid #e6e6e6; border-radius: 6px; padding: 14px;
+    cursor: pointer; transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+  .card img { width: 100%; height: 230px; object-fit: cover; border-radius: 5px; display: block; }
+  .card h3 { margin: 13px 0 4px 0; font-size: 16px; }
+  .sub { color: #878787; font-size: 13px; margin: 0 0 8px 0; }
+  .rating { background-color: #388e3c; color: white; font-size: 13px; font-weight: bold; padding: 2px 7px; border-radius: 3px; }
+  .rating-count { color: #878787; font-size: 13px; }
+  .price-row { margin: 10px 0 4px 0; }
+  .price { font-size: 19px; font-weight: bold; }
+  .old { color: #878787; text-decoration: line-through; font-size: 14px; margin-left: 6px; }
+  .off { color: #388e3c; font-size: 14px; font-weight: bold; margin-left: 6px; }
+  .delivery { color: #555; font-size: 13px; margin: 0 0 12px 0; }
+  .card button {
+    width: 100%; padding: 11px; border: none; border-radius: 3px; cursor: pointer;
+    background-color: #ff9f00; color: white; font-size: 15px; font-weight: bold;
+  }
+  .card button:hover { background-color: #f08c00; }
+
+  /* ---------- Product detail popup ---------- */
+  #detailOverlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6); z-index: 25; overflow-y: auto;
+  }
+  #detailBox {
+    width: 920px; max-width: 94%; margin: 45px auto; background-color: white;
+    border-radius: 6px; padding: 28px; display: flex; gap: 34px; position: relative;
+  }
+  #detailBox .close { position: absolute; top: 12px; right: 18px; font-size: 25px; cursor: pointer; color: #888; }
+  .detail-left { width: 44%; }
+  .detail-left img { width: 100%; height: 430px; object-fit: cover; border: 1px solid #e6e6e6; border-radius: 6px; }
+  .detail-btns { display: flex; gap: 12px; margin-top: 16px; }
+  .detail-btns button {
+    flex: 1; padding: 15px; border: none; border-radius: 3px; cursor: pointer;
+    color: white; font-size: 16px; font-weight: bold;
+  }
+  .btn-cart { background-color: #ff9f00; }
+  .btn-buy { background-color: #fb641b; }
+  .detail-right { flex: 1; }
+  .detail-right h2 { margin: 0 0 6px 0; font-size: 26px; }
+  .detail-right .price { font-size: 30px; }
+  .detail-right h4 { margin: 20px 0 8px 0; }
+  .detail-right ul { margin: 0; padding-left: 20px; color: #444; line-height: 1.7; font-size: 15px; }
+  .qty { margin-top: 18px; font-size: 16px; }
+  .qty button {
+    width: 34px; height: 34px; font-size: 18px; cursor: pointer;
+    border: 1px solid #ccc; background-color: white; border-radius: 50%;
+  }
+  .qty span { display: inline-block; width: 38px; text-align: center; font-weight: bold; }
+
+  /* ---------- Login / Create account popup ---------- */
+  #overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6); z-index: 30; overflow-y: auto;
+  }
+  #loginBox {
+    width: 680px; max-width: 92%; margin: 70px auto; background-color: white;
+    border-radius: 6px; overflow: hidden; display: flex;
+  }
+  .login-left { background-color: #2874f0; color: white; width: 42%; padding: 38px 30px; }
+  .login-left h2 { font-size: 29px; margin: 0 0 14px 0; }
+  .login-left p { color: #dceaff; font-size: 15px; line-height: 1.5; }
+  .login-left .big { font-size: 80px; margin-top: 35px; }
+  .login-right { flex: 1; padding: 30px 36px 36px 36px; position: relative; }
+  .close { position: absolute; top: 10px; right: 16px; font-size: 24px; cursor: pointer; color: #888; }
+  .tabs { display: flex; gap: 26px; border-bottom: 1px solid #e0e0e0; margin-bottom: 22px; }
+  .tab { padding: 10px 2px; font-size: 16px; font-weight: bold; color: #878787; cursor: pointer; }
+  .tab.active { color: #2874f0; border-bottom: 3px solid #2874f0; }
+  .login-right label { font-size: 13px; color: #878787; }
+  .login-right input {
+    width: 100%; padding: 10px 2px; margin: 4px 0 18px 0; font-size: 16px;
+    border: none; border-bottom: 2px solid #2874f0; outline: none;
+  }
+  .login-right button.main {
+    width: 100%; padding: 13px; border: none; border-radius: 3px; cursor: pointer;
+    background-color: #fb641b; color: white; font-size: 16px; font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  #otpArea, #signupFields { display: none; }
+  #demoOtp {
+    display: none; background-color: #fff8e1; border: 1px solid #ffca28;
+    border-radius: 5px; padding: 11px; margin-bottom: 18px; font-size: 15px; text-align: center;
+  }
+  #msg { color: #c0392b; font-size: 14px; min-height: 18px; }
+  .terms { color: #878787; font-size: 12px; margin-top: 16px; }
+
+  /* ---------- Cart panel ---------- */
+  #cartPanel {
+    display: none; position: fixed; top: 0; right: 0; width: 360px; max-width: 92%;
+    height: 100%; background-color: white; z-index: 35; padding: 22px;
+    box-shadow: -3px 0 14px rgba(0,0,0,0.3); overflow-y: auto;
+  }
+  #cartPanel h2 { margin-top: 0; }
+  .cart-item { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+  #cartPanel .total { font-size: 18px; font-weight: bold; margin: 18px 0; display: flex; justify-content: space-between; }
+  #cartPanel button {
+    width: 100%; padding: 13px; border: none; border-radius: 3px; cursor: pointer;
+    background-color: #fb641b; color: white; font-size: 16px; font-weight: bold; margin-bottom: 10px;
+  }
+  #cartPanel .grey { background-color: #e0e0e0; color: #212121; }
+
+  /* ---------- Toast & footer ---------- */
+  #toast {
+    display: none; position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    background-color: #212121; color: white; padding: 13px 26px; border-radius: 5px;
+    font-size: 15px; z-index: 40; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  footer { background-color: #172337; color: #c9d4e4; margin-top: 25px; padding: 34px 40px 22px 40px; }
+  .foot-cols { display: flex; gap: 70px; flex-wrap: wrap; }
+  .foot-cols h4 { color: #878787; font-size: 13px; margin: 0 0 12px 0; }
+  .foot-cols p { margin: 7px 0; font-size: 14px; cursor: pointer; }
+  .foot-bottom { border-top: 1px solid #2c3d5a; margin-top: 26px; padding-top: 16px; text-align: center; font-size: 14px; }
+
+  @media (max-width: 800px) {
+    header { padding: 10px 14px; gap: 12px; flex-wrap: wrap; }
+    .banner, .section { margin-left: 12px; margin-right: 12px; }
+    .banner .big { display: none; }
+    .login-left { display: none; }
+    .card { width: 46%; }
+    #detailBox { flex-direction: column; }
+    .detail-left { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">atfourth<small>Explore Plus &#10022;</small></div>
+  <div class="search">
+    <input type="text" id="searchBox" placeholder="Search for products, brands and more" onkeyup="searchProduct()">
+    <button onclick="searchProduct()">&#128269;</button>
+  </div>
+  <span id="userName"></span>
+  <button class="head-btn" id="signBtn" onclick="showLogin('login')">Login</button>
+  <button class="head-link" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+  <button class="head-link" onclick="showCart()">&#128722; Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="categories">
+  <div class="cat"><span class="icon">&#128085;</span>Fashion</div>
+  <div class="cat"><span class="icon">&#128241;</span>Mobiles</div>
+  <div class="cat"><span class="icon">&#128187;</span>Electronics</div>
+  <div class="cat"><span class="icon">&#128095;</span>Footwear</div>
+  <div class="cat"><span class="icon">&#129528;</span>Toys</div>
+  <div class="cat"><span class="icon">&#127911;</span>Audio</div>
+  <div class="cat"><span class="icon">&#9200;</span>Watches</div>
+  <div class="cat"><span class="icon">&#127923;</span>Grocery</div>
+</div>
+
+<div class="banner">
+  <div>
+    <h1>Big Saving Days</h1>
+    <p>Up to 60% off on fashion, footwear &amp; more. Sale ends soon!</p>
+  </div>
+  <div class="big">&#128717;</div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <h2>Deals of the Day</h2>
+    <span>&#9201; Sale ends in 11 hrs 42 mins</span>
+  </div>
+  <div class="products" id="productList"></div>
+  <p id="noResult" style="display:none; color:#878787;">No products found. Try another search.</p>
+</div>
+
+<!-- Product detail popup -->
+<div id="detailOverlay">
+  <div id="detailBox">
+    <span class="close" onclick="hideDetail()">&#10005;</span>
+    <div class="detail-left">
+      <img id="detailImg" src="" alt="Product">
+      <div class="detail-btns">
+        <button class="btn-cart" onclick="addToCart(currentProduct, qty)">&#128722; ADD TO CART</button>
+        <button class="btn-buy" onclick="buyNow()">&#9889; BUY NOW</button>
+      </div>
+    </div>
+    <div class="detail-right">
+      <h2 id="detailName"></h2>
+      <p class="sub" id="detailSub"></p>
+      <span class="rating" id="detailRating"></span>
+      <span class="rating-count" id="detailRatingCount"></span>
+      <p class="price-row">
+        <span class="price" id="detailPrice"></span>
+        <span class="old" id="detailOld"></span>
+        <span class="off" id="detailOff"></span>
+      </p>
+      <p class="delivery">Free delivery by <b>Tomorrow</b> &nbsp;|&nbsp; 7 days easy return</p>
+      <div class="qty">
+        Quantity:
+        <button onclick="changeQty(-1)">-</button>
+        <span id="qtyValue">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <h4>Product Highlights</h4>
+      <ul id="detailHighlights"></ul>
+      <h4>Description</h4>
+      <p id="detailDesc" style="color:#444; line-height:1.6; font-size:15px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Login / Create account popup -->
+<div id="overlay">
+  <div id="loginBox">
+    <div class="login-left">
+      <h2 id="loginTitle">Login</h2>
+      <p id="loginText">Get access to your Orders, Wishlist and Recommendations.</p>
+      <div class="big">&#128717;</div>
+    </div>
+    <div class="login-right">
+      <span class="close" onclick="hideLogin()">&#10005;</span>
+
+      <div class="tabs">
+        <div class="tab active" id="tabLogin" onclick="showLogin('login')">Login</div>
+        <div class="tab" id="tabSignup" onclick="showLogin('signup')">Create Account</div>
+      </div>
+
+      <div id="signupFields">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name">
+        <label>Create Password</label>
+        <input type="password" id="password" placeholder="Minimum 6 characters">
+      </div>
+
+      <label>Enter Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+      <button class="main" onclick="sendOtp()" id="sendBtn">Request OTP</button>
+
+      <div id="demoOtp" style="margin-top:18px;"></div>
+
+      <div id="otpArea">
+        <label>Enter OTP</label>
+        <input type="text" id="otp" placeholder="6-digit OTP" maxlength="6">
+        <button class="main" onclick="verifyOtp()" id="verifyBtn">Verify &amp; Login</button>
+      </div>
+
+      <p id="msg"></p>
+      <p class="terms">By continuing, you agree to atfourth's Terms of Use and Privacy Policy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cart panel -->
+<div id="cartPanel">
+  <h2>My Cart</h2>
+  <div id="cartItems"><p style="color:#878787;">Your cart is empty.</p></div>
+  <div class="total"><span>Total Amount</span><span id="cartTotal">&#8377;0</span></div>
+  <button onclick="placeOrder()">PLACE ORDER</button>
+  <button class="grey" onclick="hideCart()">Continue Shopping</button>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="foot-cols">
+    <div><h4>ABOUT</h4><p>Contact Us</p><p>About Us</p><p>Careers</p></div>
+    <div><h4>HELP</h4><p>Payments</p><p>Shipping</p><p>Returns</p></div>
+    <div><h4>POLICY</h4><p>Terms of Use</p><p>Privacy</p><p>Security</p></div>
+    <div><h4>SOCIAL</h4><p>Instagram</p><p>YouTube</p><p>Twitter</p></div>
+  </div>
+  <div class="foot-bottom">
+    atfourth &copy; 2026 &nbsp;|&nbsp; Made by Aviral Tiwari &nbsp;|&nbsp; Admission No.: 2026B01011078
+  </div>
+</footer>
+
+<script>
+  // ---------- Product data ----------
+  var products = [
+    { id: 0, name: "Cotton T-Shirt", sub: "Men's Round Neck, Pack of 1", img: "images/tshirt.jpg",
+      price: 499, old: 999, rating: "4.3", count: "(12,483)", search: "cotton t-shirt fashion shirt",
+      highlights: ["100% pure cotton fabric", "Regular fit, round neck", "Machine washable", "Available in S, M, L, XL"],
+      desc: "A soft and comfortable cotton t-shirt for daily wear. Breathable fabric keeps you cool all day, perfect for college, gym and casual outings." },
+    { id: 1, name: "Blue Slim Jeans", sub: "Men's Denim, Stretchable", img: "images/jeans.jpg",
+      price: 999, old: 1799, rating: "4.1", count: "(8,204)", search: "blue jeans pant denim fashion",
+      highlights: ["Stretchable denim fabric", "Slim fit, mid rise", "5 pocket styling", "Fade resistant colour"],
+      desc: "Stylish blue slim-fit jeans made from stretchable denim. Comfortable for all-day wear and pairs well with t-shirts and shirts." },
+    { id: 2, name: "Running Shoes", sub: "Lightweight Sports Shoes", img: "images/shoes.jpg",
+      price: 1299, old: 2499, rating: "4.4", count: "(17,652)", search: "running shoes footwear sports",
+      highlights: ["Lightweight mesh upper", "Soft cushioned sole", "Anti-skid outsole", "Ideal for running and gym"],
+      desc: "Lightweight running shoes with breathable mesh and a soft cushioned sole. Gives comfort and grip during running, walking and workouts." },
+    { id: 3, name: "Wireless Earbuds", sub: "Bluetooth 5.3, 30hr Case", img: "images/earbuds.jpg",
+      price: 1499, old: 3999, rating: "4.2", count: "(45,109)", search: "wireless earbuds audio electronics",
+      highlights: ["Bluetooth 5.3 connectivity", "Up to 30 hours playtime", "Fast charging case", "Clear mic for calls"],
+      desc: "True wireless earbuds with deep bass, clear calling and long battery life. Compact charging case fits easily in your pocket." },
+    { id: 4, name: "Smart Watch", sub: "AMOLED Display, BT Calling", img: "images/watch.jpg",
+      price: 1999, old: 5999, rating: "4.3", count: "(29,764)", search: "smart watch electronics fitness",
+      highlights: ["1.43 inch AMOLED display", "Bluetooth calling", "Heart rate and SpO2 tracking", "7 days battery life"],
+      desc: "Smart watch with bright AMOLED display, Bluetooth calling and health tracking. Track steps, heart rate, sleep and workouts easily." },
+    { id: 5, name: "School Backpack", sub: "Water Resistant, 30 Litres", img: "images/backpack.jpg",
+      price: 799, old: 1599, rating: "4.6", count: "(9,875)", search: "school backpack bag college",
+      highlights: ["30 litre capacity", "Water resistant fabric", "Laptop compartment up to 15.6 inch", "Padded shoulder straps"],
+      desc: "Durable 30 litre backpack with laptop compartment and padded straps. Perfect for school, college and daily travel." }
+  ];
+
+  var realOtp = "";
+  var mode = "login";          // "login" or "signup"
+  var signedIn = false;
+  var account = null;          // account created by the user
+  var cartItems = [];
+  var cartTotal = 0;
+  var currentProduct = 0;
+  var qty = 1;
+
+  // ---------- Show products ----------
+  function showProducts() {
+    var html = "";
+    for (var i = 0; i < products.length; i++) {
+      var p = products[i];
+      var off = Math.round((p.old - p.price) * 100 / p.old);
+      html += '<div class="card" data-name="' + p.search + '" onclick="openProduct(' + p.id + ')">' +
+        '<img src="' + p.img + '" alt="' + p.name + '">' +
+        '<h3>' + p.name + '</h3>' +
+        '<p class="sub">' + p.sub + '</p>' +
+        '<span class="rating">' + p.rating + ' &#9733;</span> <span class="rating-count">' + p.count + '</span>' +
+        '<p class="price-row"><span class="price">&#8377;' + p.price + '</span>' +
+        '<span class="old">&#8377;' + p.old + '</span><span class="off">' + off + '% off</span></p>' +
+        '<p class="delivery">Free delivery by <b>Tomorrow</b></p>' +
+        '<button onclick="event.stopPropagation(); addToCart(' + p.id + ', 1)">ADD TO CART</button>' +
+        '</div>';
+    }
+    document.getElementById("productList").innerHTML = html;
+  }
+  showProducts();
+
+  // ---------- Product detail ----------
+  function openProduct(id) {
+    var p = products[id];
+    currentProduct = id;
+    qty = 1;
+    document.getElementById("qtyValue").innerHTML = qty;
+    document.getElementById("detailImg").src = p.img;
+    document.getElementById("detailName").innerHTML = p.name;
+    document.getElementById("detailSub").innerHTML = p.sub;
+    document.getElementById("detailRating").innerHTML = p.rating + " &#9733;";
+    document.getElementById("detailRatingCount").innerHTML = p.count + " ratings";
+    document.getElementById("detailPrice").innerHTML = "&#8377;" + p.price;
+    document.getElementById("detailOld").innerHTML = "&#8377;" + p.old;
+    document.getElementById("detailOff").innerHTML = Math.round((p.old - p.price) * 100 / p.old) + "% off";
+    document.getElementById("detailDesc").innerHTML = p.desc;
+    var list = "";
+    for (var i = 0; i < p.highlights.length; i++) {
+      list += "<li>" + p.highlights[i] + "</li>";
+    }
+    document.getElementById("detailHighlights").innerHTML = list;
+    document.getElementById("detailOverlay").style.display = "block";
+  }
+
+  function hideDetail() { document.getElementById("detailOverlay").style.display = "none"; }
+
+  function changeQty(change) {
+    qty = qty + change;
+    if (qty < 1) qty = 1;
+    if (qty > 10) qty = 10;
+    document.getElementById("qtyValue").innerHTML = qty;
+  }
+
+  function buyNow() {
+    if (!signedIn) {
+      showToast("Please login first to buy this product.");
+      hideDetail();
+      showLogin("login");
+      return;
+    }
+    var p = products[currentProduct];
+    hideDetail();
+    showToast("Order placed for " + qty + " x " + p.name + " - Rs. " + (p.price * qty));
+  }
+
+  // ---------- Toast ----------
+  function showToast(text) {
+    var toast = document.getElementById("toast");
+    toast.innerHTML = text;
+    toast.style.display = "block";
+    setTimeout(function () { toast.style.display = "none"; }, 2800);
+  }
+
+  // ---------- Login / Create account ----------
+  function showLogin(which) {
+    mode = which;
+    document.getElementById("overlay").style.display = "block";
+    document.getElementById("tabLogin").className = (which == "login") ? "tab active" : "tab";
+    document.getElementById("tabSignup").className = (which == "signup") ? "tab active" : "tab";
+    document.getElementById("signupFields").style.display = (which == "signup") ? "block" : "none";
+    document.getElementById("loginTitle").innerHTML = (which == "signup") ? "Create Account" : "Login";
+    document.getElementById("loginText").innerHTML = (which == "signup")
+      ? "Create your atfourth account in one minute and start shopping."
+      : "Get access to your Orders, Wishlist and Recommendations.";
+    document.getElementById("verifyBtn").innerHTML = (which == "signup") ? "Verify OTP &amp; Create Account" : "Verify &amp; Login";
+    document.getElementById("msg").innerHTML = "";
+  }
+
+  function hideLogin() { document.getElementById("overlay").style.display = "none"; }
+
+  function sendOtp() {
+    var email = document.getElementById("email").value;
+    var msg = document.getElementById("msg");
+
+    if (mode == "signup") {
+      var name = document.getElementById("fullName").value;
+      var password = document.getElementById("password").value;
+      if (name == "") { msg.innerHTML = "Please enter your full name."; return; }
+      if (password.length < 6) { msg.innerHTML = "Password should be at least 6 characters."; return; }
+    }
+
+    if (email == "" || email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+      msg.innerHTML = "Please enter a valid email address.";
+      return;
+    }
+
+    // Make a random 6-digit OTP
+    realOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+    // Demo only: sending a real OTP email needs a backend server,
+    // so in this basic version the OTP is shown on the page itself.
+    var demo = document.getElementById("demoOtp");
+    demo.style.display = "block";
+    demo.innerHTML = "OTP sent to <b>" + email + "</b><br>Demo OTP: <b>" + realOtp + "</b>";
+
+    document.getElementById("otpArea").style.display = "block";
+    document.getElementById("sendBtn").innerHTML = "Resend OTP";
+    msg.innerHTML = "";
+  }
+
+  function verifyOtp() {
+    var entered = document.getElementById("otp").value;
+    var email = document.getElementById("email").value;
+    var msg = document.getElementById("msg");
+
+    if (entered != realOtp || realOtp == "") {
+      msg.innerHTML = "Wrong OTP. Please check and try again.";
+      return;
+    }
+
+    var name;
+    if (mode == "signup") {
+      // Create the account
+      name = document.getElementById("fullName").value;
+      account = {
+        name: name,
+        email: email,
+        password: document.getElementById("password").value
+      };
+      showToast("Account created successfully. Welcome, " + name + "!");
+    } else {
+      name = (account && account.email == email) ? account.name : email.split("@")[0];
+      showToast("Welcome back to atfourth, " + name + "!");
+    }
+
+    signedIn = true;
+    document.getElementById("userName").innerHTML = "Hi, " + name;
+    document.getElementById("signBtn").style.display = "none";
+    document.getElementById("logoutBtn").style.display = "inline-block";
+    hideLogin();
+  }
+
+  function logout() {
+    signedIn = false;
+    realOtp = "";
+    document.getElementById("userName").innerHTML = "";
+    document.getElementById("signBtn").style.display = "inline-block";
+    document.getElementById("logoutBtn").style.display = "none";
+    document.getElementById("otp").value = "";
+    showToast("You have been logged out.");
+  }
+
+  // ---------- Cart ----------
+  function addToCart(id, quantity) {
+    if (!signedIn) {
+      showToast("Please login first to add items to cart.");
+      hideDetail();
+      showLogin("login");
+      return;
+    }
+    var p = products[id];
+    for (var i = 0; i < quantity; i++) {
+      cartItems.push(p);
+      cartTotal = cartTotal + p.price;
+    }
+    document.getElementById("cartCount").innerHTML = cartItems.length;
+    showToast(p.name + " added to cart.");
+  }
+
+  function showCart() {
+    var box = document.getElementById("cartItems");
+    if (cartItems.length == 0) {
+      box.innerHTML = '<p style="color:#878787;">Your cart is empty.</p>';
+    } else {
+      var html = "";
+      for (var i = 0; i < cartItems.length; i++) {
+        html += '<div class="cart-item"><span>' + cartItems[i].name +
+                '</span><b>&#8377;' + cartItems[i].price + '</b></div>';
+      }
+      box.innerHTML = html;
+    }
+    document.getElementById("cartTotal").innerHTML = "&#8377;" + cartTotal;
+    document.getElementById("cartPanel").style.display = "block";
+  }
+
+  function hideCart() { document.getElementById("cartPanel").style.display = "none"; }
+
+  function placeOrder() {
+    if (cartItems.length == 0) {
+      showToast("Your cart is empty.");
+      return;
+    }
+    showToast("Order placed successfully! Total: Rs. " + cartTotal);
+    cartItems = [];
+    cartTotal = 0;
+    document.getElementById("cartCount").innerHTML = 0;
+    hideCart();
+  }
+
+  // ---------- Search ----------
+  function searchProduct() {
+    var text = document.getElementById("searchBox").value.toLowerCase();
+    var cards = document.getElementsByClassName("card");
+    var found = 0;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-name").indexOf(text) != -1) {
+        cards[i].style.display = "block";
+        found++;
+      } else {
+        cards[i].style.display = "none";
+      }
+    }
+    document.getElementById("noResult").style.display = (found == 0) ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>
