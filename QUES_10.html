@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Navbar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; }
+
+  /* Flexbox navbar */
+  .navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #20262b;
+    padding: 0.85rem 1.2rem;
+  }
+  .logo { color: white; font-size: 1.45rem; font-weight: bold; }
+  .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+  .nav-links li { display: inline-block; margin: 0 0.85rem; }
+  .nav-links a { color: white; text-decoration: none; font-size: 1rem; }
+  .nav-actions { display: inline-block; }
+  .nav-actions a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-left: 1rem;
+  }
+  .nav-actions a:hover { color: #ffb74d; }
+
+  h2 { margin: 0; font-size: 1.35rem; }
+  p { margin: 0.45rem 0; font-size: 0.95rem; }
+  main { padding: 1rem 1.2rem; }
+  footer { font-size: 14px; padding: 0 1.2rem 1rem 1.2rem; }
+
+  /* Tablet / Mobile */
+  @media (max-width: 768px) {
+    .navbar { flex-direction: column; align-items: center; }
+    .nav-links { flex-direction: column; align-items: center; }
+    .nav-links li { margin: 0.45rem 0; }
+    .nav-actions { margin-top: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">ShopEase</div>
+
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="#">Cart</a>
+    <a href="#">Login</a>
+  </div>
+</header>
+
+<main>
+  <h2>Welcome to ShopEase!</h2>
+  <p>Your one-stop destination for all shopping needs.</p>
+</main>
+
+<footer>
+  Name: Aviral Tiwari <br>
+  Admission No.: 2026B01011078
+</footer>
+
+</body>
+</html>

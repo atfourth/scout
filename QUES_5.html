@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration Form</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f4f6fb; }
+  h2 { text-align: center; color: #34548f; font-size: 26px; }
+  form { width: 420px; margin: 20px auto; font-size: 15px; }
+  input, select, textarea { padding: 5px; margin: 4px 0 10px 0; }
+  footer { text-align: center; font-size: 14px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form action="submit.html" method="post">
+  <label for="name">Full Name:</label><br>
+  <input type="text" id="name" name="name" placeholder="Enter your full name" required><br><br>
+
+  <label for="email">Email:</label><br>
+  <input type="email" id="email" name="email" placeholder="Enter valid email address" required><br><br>
+
+  <label for="password">Password:</label><br>
+  <input type="password" id="password" name="password" placeholder="Enter password" required><br><br>
+
+  <label>Gender:</label><br>
+  <input type="radio" id="male" name="gender" value="male">
+  <label for="male">Male</label>
+  <input type="radio" id="female" name="gender" value="female">
+  <label for="female">Female</label>
+  <input type="radio" id="other" name="gender" value="other">
+  <label for="other">Other</label><br><br>
+
+  <label for="course">Course:</label><br>
+  <select id="course" name="course" required>
+    <option value="">-- Select Course --</option>
+    <option value="btech">B.Tech</option>
+    <option value="mca">MCA</option>
+    <option value="bca">BCA</option>
+    <option value="mba">MBA</option>
+  </select><br><br>
+
+  <label for="phone">Contact No.:</label><br>
+  <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required><br><br>
+
+  <label for="address">Address:</label><br>
+  <textarea id="address" name="address" rows="4" cols="38" placeholder="Enter your address" required></textarea><br><br>
+
+  <input type="submit" value="Register">
+  <input type="reset" value="Clear">
+</form>
+
+<hr>
+<p align="center">&copy; 2025 Student Registration Portal</p>
+
+<footer>
+  Name: Aviral Tiwari <br>
+  Admission No.: 2026B01011078
+</footer>
+
+</body>
+</html>

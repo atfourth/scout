@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Room Booking Form</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #eef4f1; }
+  form {
+    width: 380px;
+    margin: 30px auto;
+    padding: 20px 25px;
+    background-color: white;
+    border: 2px solid #2e6b4f;
+    border-radius: 8px;
+  }
+  h2 { text-align: center; color: #2e6b4f; font-size: 24px; }
+  label { font-size: 15px; }
+  input, select, textarea { width: 95%; padding: 6px; margin: 4px 0 12px 0; }
+  button {
+    background-color: #2e6b4f;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  footer { text-align: center; font-size: 14px; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<form action="#" method="post">
+  <h2>Hotel Room Booking Form</h2>
+
+  <label for="name">Full Name:</label><br>
+  <input type="text" id="name" name="name" placeholder="Enter full name"><br>
+
+  <label for="email">Email:</label><br>
+  <input type="email" id="email" name="email" placeholder="Enter email"><br>
+
+  <label for="phone">Phone:</label><br>
+  <input type="tel" id="phone" name="phone" placeholder="Enter phone number"><br>
+
+  <label for="checkin">Check-in Date:</label><br>
+  <input type="date" id="checkin" name="checkin"><br>
+
+  <label for="checkout">Check-out Date:</label><br>
+  <input type="date" id="checkout" name="checkout"><br>
+
+  <label for="room">Room Type:</label><br>
+  <select id="room" name="room">
+    <option>Single Room</option>
+    <option>Double Room</option>
+    <option>Deluxe Room</option>
+    <option>Suite</option>
+  </select><br>
+
+  <label for="guests">Number of Guests:</label><br>
+  <input type="number" id="guests" name="guests" min="1" max="10"><br>
+
+  <label for="request">Special Requests:</label><br>
+  <textarea id="request" name="request" rows="4" cols="35"></textarea><br>
+
+  <button type="submit">Book Now</button>
+  <button type="reset">Reset Form</button>
+</form>
+
+<footer>
+  Name: Aviral Tiwari <br>
+  Admission No.: 2026B01011078
+</footer>
+
+</body>
+</html>
