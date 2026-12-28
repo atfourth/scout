@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration Form</title>
+<style>
+body{font-family:Arial;background:#eef4fb;color:#17324d;margin:0;padding:25px}
+.main{background:#fff;width:850px;margin:auto;padding:15px;border:3px solid #174a75;border-radius:15px}
+h1{background:#073763;color:#fff;font-size:28px;margin:0;padding:15px 20px;border-radius:12px}
+p{margin:12px 15px}
+form{background:#f4f8fc;width:620px;margin:15px auto;padding:20px 35px;border:2px solid #b9d2e8;border-radius:12px}
+h2{color:#073763;margin-top:0}
+label{display:inline-block;width:180px;font-weight:bold;margin:7px 0}
+input,select,textarea,.gender{width:340px;height:28px;padding:3px 8px;border:1px solid #7fa8c9;border-radius:5px;font-size:14px}
+textarea{height:45px;vertical-align:middle}
+.gender{display:inline-block;background:#fff;height:auto}
+.gender input{width:auto;height:auto}
+.buttons{text-align:center;margin-top:18px}
+button{width:110px;height:38px;margin:0 8px;border:none;border-radius:7px;font-size:15px;font-weight:bold;color:#fff;cursor:pointer}
+.submit{background:#0b76d1}
+.reset{background:#667788}
+</style>
+</head>
+<body>
+<div class="main">
+<h1>Student Registration Form</h1>
+<p>Complete the form below to register for your chosen programme.</p>
+<form>
+<h2>Student Registration</h2>
+
+<label>Student Name</label>
+<input type="text" placeholder="Enter your full name"><br>
+
+<label>Email Address</label>
+<input type="email" placeholder="name@example.com"><br>
+
+<label>Mobile Number</label>
+<input type="tel" placeholder="Enter mobile number"><br>
+
+<label>Date of Birth</label>
+<input type="date"><br>
+
+<label>Gender</label>
+<span class="gender">
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</span><br>
+
+<label>Course</label>
+<select>
+<option>Select a course</option>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>B.Sc</option>
+<option>MBA</option>
+</select><br>
+
+<label>Address</label>
+<textarea placeholder="Enter your complete address"></textarea><br>
+
+<label>Upload Photograph</label>
+<input type="file"><br>
+
+<div class="buttons">
+<button class="submit">Submit</button>
+<button class="reset" type="reset">Reset</button>
+</div>
+</form>
+</div>
+</body>
+</html>
